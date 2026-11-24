@@ -1,82 +1,57 @@
+
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 
-class Program
+namespace SistemaPedidos
 {
-    static void Main(string[] args)
+    class Program
     {
-        List<int> numeros = new List<int>();
-        
-        Console.WriteLine("Insira uma lista de números e digite 0 quando terminar.");
-
-        int numeroUsuario = -1;
-        while (numeroUsuario != 0)
+        static void Main(string[] args)
         {
-            Console.Write("Insira o número: ");
-            string respostaUsuario = Console.ReadLine();
-            numeroUsuario = int.Parse(respostaUsuario);
-            
-            // Somente adicione o número à lista se ele não for 0
-            if (numeroUsuario != 0)
+            CultureInfo culturaEua = CultureInfo.InvariantCulture;
+
+            // Pedido 1: Cliente nos EUA (frete de $ 5)
+            Endereco enderecoEua = new Endereco("742 Evergreen Terrace", "Springfield", "IL", "EUA");
+            Cliente clienteEua = new Cliente("Marlene Guillaume", enderecoEua);
+
+            List<Produto> produtosPedido1 = new List<Produto>
             {
-                numeros.Add(numeroUsuario);
-            }
-        }
+                new Produto("Teclado Mecânico Compacto", "PRD-101", 85.00, 1),
+                new Produto("Mouse Sem Fio Ergonômico", "PRD-204", 40.00, 2),
+                new Produto("Cabo USB-C Trançado 2m", "PRD-309", 15.00, 2)
+            };
 
-        // Validação caso a lista esteja vazia
-        if (numeros.Count == 0)
-        {
-            Console.WriteLine("Nenhum número foi inserido.");
-            return;
-        }
+            Pedido pedido1 = new Pedido(clienteEua, produtosPedido1);
 
-        // 1. Calcular a soma
-        int soma = 0;
-        foreach (int numero in numeros)
-        {
-            soma += numero;
-        }
-        Console.WriteLine($"A soma é: {soma}");
+            // Pedido 2: Cliente fora dos EUA (frete de $ 35)
+            Endereco enderecoInternacional = new Endereco("Av. Paulista, 1578", "São Paulo", "SP", "Brasil");
+            Cliente clienteInternacional = new Cliente("Catiana Guillaume", enderecoInternacional);
 
-        // 2. Calcular a média
-        // Convertemos a soma para float para garantir que a divisão decimal funcione corretamente
-        float media = ((float)soma) / numeros.Count;
-        Console.WriteLine($"A média é: {media}");
-
-        // 3. Encontrar o maior número
-        int maior = numeros[0];
-        foreach (int numero in numeros)
-        {
-            if (numero > maior)
+            List<Produto> produtosPedido2 = new List<Produto>
             {
-                maior = numero;
-            }
-        }
-        Console.WriteLine($"O maior número é: {maior}");
+                new Produto("Webcam Full HD", "PRD-410", 60.00, 1),
+                new Produto("Suporte Articulado para Monitor", "PRD-512", 45.00, 2),
+                new Produto("Hub USB 7 Portas", "PRD-618", 25.00, 1)
+            };
 
-        // --- DESAFIOS ADICIONAIS (Opcionais) ---
+            Pedido pedido2 = new Pedido(clienteInternacional, produtosPedido2);
 
-        // Desafio 1: Encontrar o menor número positivo (mais próximo de zero)
-        int menorPositivo = int.MaxValue;
-        foreach (int numero in numeros)
-        {
-            if (numero > 0 && numero < menorPositivo)
+            List<Pedido> pedidos = new List<Pedido> { pedido1, pedido2 };
+
+            for (int i = 0; i < pedidos.Count; i++)
             {
-                menorPositivo = numero;
+                Pedido pedidoAtual = pedidos[i];
+                Console.WriteLine($"*** PEDIDO #{i + 1} ***");
+                Console.WriteLine(pedidoAtual.ObterEtiquetaEmbalagem());
+                Console.WriteLine();
+                Console.WriteLine(pedidoAtual.ObterEtiquetaEnvio());
+                Console.WriteLine();
+                Console.WriteLine($"Custo de Envio: ${pedidoAtual.ObterCustoEnvio().ToString("F2", culturaEua)}");
+                Console.WriteLine($"Preço Total do Pedido: ${pedidoAtual.CalcularCustoTotal().ToString("F2", culturaEua)}");
+                Console.WriteLine(new string('=', 45));
+                Console.WriteLine();
             }
-        }
-
-        if (menorPositivo != int.MaxValue)
-        {
-            Console.WriteLine($"O menor número positivo é: {menorPositivo}");
-        }
-
-        // Desafio 2: Ordenar e exibir a lista
-        numeros.Sort();
-        Console.WriteLine("A lista reordenada é:");
-        foreach (int numero in numeros)
-        {
-            Console.WriteLine(numero);
         }
     }
 }

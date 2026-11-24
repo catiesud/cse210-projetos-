@@ -18,8 +18,8 @@ namespace MonitorYouTube
 
             // Vídeo 2
             Video video2 = new Video("Como Funcionam as Estruturas de Dados em 15 Minutos", "Código Limpo BR", 915);
-            video2.AdicionarComentario(new Comentario("Beatriz Lima", "Listas e dicionários ficaram bem fáceis de entender."));
-            video2.AdicionarComentario(new Comentario("Thiago Rocha", "Ótimo resumo para revisar antes da prova."));
+            video2.AdicionarComentario(new Comentario("Bispo Oliveira", "Listas e dicionários ficaram bem fáceis de entender."));
+            video2.AdicionarComentario(new Comentario("Elder Rocha", "Ótimo resumo para revisar antes da prova."));
             video2.AdicionarComentario(new Comentario("Camila Pereira", "Gostei dos exemplos práticos durante o vídeo."));
             videos.Add(video2);
 
