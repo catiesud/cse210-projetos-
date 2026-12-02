@@ -4,13 +4,15 @@ using System.IO;
 using System.Threading;
 
 /*
- * ITENS QUE VÃO ALÉM DOS REQUISITOS (CRIATIVIDADE):
- * 1. Registro em memória e persistência em arquivo ("log_atividades.txt") com
+ A CRIATIVIDADE DO PROJETO:
+ *  Registro em memória e persistência em arquivo com
  *    contagem de execuções por atividade, data/hora e duração, acionado
  *    diretamente pela classe base sem uso de reflexão.
- * 2. Seleção sem repetição ("ciclo completo"): embaralha/controla listas de
- *    temas e perguntas para que nenhuma seja repetida antes de todas serem usadas.
- * 3. Opção no menu para consultar o histórico salvo e a frequência por atividade.
+ * 
+ *  Seleção sem repetição ("ciclo completo"): embaralha/controla listas de
+ * 
+ *   temas e perguntas para que nenhuma seja repetida antes de todas serem usadas.
+ * Opção no menu para consultar o histórico salvo e a frequência por atividade.
  */
 
 namespace ProgramaIntrospeccao
