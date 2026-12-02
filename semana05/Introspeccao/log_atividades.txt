@@ -1,2 +1,3 @@
 2026-11-28 16:22:30 | Atividade de Respiração | 50s
 2026-11-28 16:23:07 | Atividade de Reflexão | 5s
+2026-12-01 22:37:27 | Atividade de Respiração | 5s
