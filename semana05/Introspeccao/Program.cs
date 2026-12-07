@@ -6,11 +6,10 @@ using System.Threading;
 /*
  A CRIATIVIDADE DO PROJETO:
  *  Registro em memória e persistência em arquivo com
- *    contagem de execuções por atividade, data/hora e duração, acionado
- *    diretamente pela classe base sem uso de reflexão.
+ *  contagem de execuções por atividade, data/hora e duração, acionado
+ *   diretamente pela classe base sem uso de reflexão.
  * 
  *  Seleção sem repetição ("ciclo completo"): embaralha/controla listas de
- * 
  *   temas e perguntas para que nenhuma seja repetida antes de todas serem usadas.
  * Opção no menu para consultar o histórico salvo e a frequência por atividade.
  */
